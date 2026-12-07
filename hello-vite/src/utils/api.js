@@ -47,6 +47,7 @@ function processResponse(res) {
 function request(url, options) {
   return fetch(url, options).then(processResponse);
 }
+
 export function register(email, password, name) {
   return request(`${mainApiBaseUrl}/signup`, {
     method: "POST",
