@@ -21,6 +21,7 @@ export default function LoginModal({
   }
 
   function handleSubmit(e) {
+    console.log("submit fired");
     e.preventDefault();
     handleLogin(formValues);
   }

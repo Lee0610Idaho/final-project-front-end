@@ -77,6 +77,16 @@ export function login(email, password) {
   });
 }
 
+export function checkToken(token) {
+  return request(`${mainApiBaseUrl}/users/me`, {
+    method: "GET",
+    headers: {
+      "content-type": "application/json",
+      authorization: `Bearer ${token}`,
+    },
+  });
+}
+
 export function getArticles(token) {
   return request(`${mainApiBaseUrl}/articles`, {
     method: "GET",

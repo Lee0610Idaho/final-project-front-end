@@ -2,9 +2,8 @@ import "./App.css";
 
 import { useState, useEffect } from "react";
 import { Route, Routes, useNavigate } from "react-router-dom";
-import { authorize, checkToken } from "../../utils/auth";
 import { CurrentUserContext } from "../../context/CurrentUserContext";
-import { register } from "../../utils/api";
+import { register, login, checkToken } from "../../utils/api";
 
 import Header from "../Header/Header";
 import Main from "../Main/Main";
@@ -60,7 +59,7 @@ function App() {
         return checkToken(data.token);
       })
       .then((userData) => {
-        setCurrentUser(userData.data);
+        setCurrentUser(userData);
         setIsLoggedIn(true);
         setShowSuccess(true);
         closeActiveModal();
@@ -72,15 +71,15 @@ function App() {
 
   // Login function
   function handleLogin({ email, password }) {
-    console.log("printing login data", email, password);
-    authorize(email, password)
+    console.log("handlelogin called with:", email, password);
+    login(email, password)
       .then((data) => {
         localStorage.setItem("jwt", data.token);
         setToken(data.token);
-        return checkToken(token);
+        return checkToken(data.token);
       })
       .then((userData) => {
-        setCurrentUser(userData.data);
+        setCurrentUser(userData);
         setIsLoggedIn(true);
         closeActiveModal();
       })
@@ -122,11 +121,11 @@ function App() {
 
   //at the start of bootup, log in and fetch saved articles
   useEffect(() => {
-    const jwt = false; //for being simulating logging in
+    const jwt = localStorage.getItem("jwt");
     if (jwt) {
       checkToken(jwt)
         .then((userData) => {
-          setCurrentUser(userData.data);
+          setCurrentUser(userData);
           setIsLoggedIn(true);
         })
         .catch((err) => {
